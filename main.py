@@ -51,6 +51,68 @@ def actualizar_mensualidad(codigo,nuevo_valor):
         return True
     return False
 
+#########################################################################################
+#Validaciones
+def ValidarCodigo(codigo):
+    if len(codigo.strip())==3:
+        return True
+    return False
+
+def ValidaNombre(nombre):
+    if len(nombre.strip())>=2:
+        return True
+    return False
+
+def ValidaCategoria(cate):
+    if len(cate.strip())>=5:
+        return True
+    return False
+
+def ValidaDuracion(dura):
+    try:
+        d=int(dura)
+        if d>=10 and d<=90:
+            return True
+        return False
+    except:
+        return False
+
+def ValidaNivel(nivel):
+    if nivel.lower() in ("principiante","intermedio","avanzado"):
+        return True
+    return False
+
+def ValidaInstructor(instructor):
+    if len(instructor.strip())>=2:
+        return True
+    return False
+
+def ValidEquipamiento(equi):
+    if equi.lower() in ("s","n"):
+        return True
+    return False
+
+def ValidaPrecio(precio):
+    try:
+        p=int(precio)
+        if d>=20000 and d<=100000:
+            return True
+        return False
+    except:
+        return False
+
+def ValidaCupos(cupos):
+    try:
+        c=int(cupos)
+        if d>0:
+            return True
+        return False
+    except:
+        return False
+#########################################################################################
+#Funcion 4
+
+
 #Funcion 5
 def eliminar_actividad(codigo):
     if codigo in actividades:
